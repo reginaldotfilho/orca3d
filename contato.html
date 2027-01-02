@@ -6,7 +6,7 @@
 <title>Contato — Filapreço | RT LAB 3D</title>
 <meta name="description" content="Fale com a RT LAB 3D: tire dúvidas, envie sugestões e propostas de parceria sobre a calculadora gratuita Filapreço de custos de impressão 3D.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#f8fafc">
 <link rel="canonical" href="https://reginaldotfilho.github.io/orca3d/contato.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contato — Filapreço | RT LAB 3D">
@@ -87,6 +87,9 @@
       <li><a href="./calculadora.html"><span class="sf-ico" aria-hidden="true">▦</span> Calculadora de impressão 3D</a></li>
       <li><a href="./index.html#como-funciona"><span class="sf-ico" aria-hidden="true">≡</span> Como funciona</a></li>
       <li><a href="./index.html#faq"><span class="sf-ico" aria-hidden="true">?</span> Perguntas frequentes</a></li>
+      <li><a href="./guia-como-calcular-preco.html"><span class="sf-ico" aria-hidden="true">≡</span> Guia: como calcular preço</a></li>
+      <li><a href="./guia-custo-pla.html"><span class="sf-ico" aria-hidden="true">≡</span> Guia: custo do PLA</a></li>
+      <li><a href="./guia-antes-de-vender.html"><span class="sf-ico" aria-hidden="true">≡</span> Guia: antes de vender</a></li>
     </ul></div>
     <div><h3>Legal</h3><ul>
       <li><a href="./privacidade.html"><span class="sf-ico" aria-hidden="true">⛨</span> Privacidade</a></li>
@@ -98,5 +101,6 @@
 <script>
 document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('cf-name').value.trim(),s=document.getElementById('cf-subject').value,m=document.getElementById('cf-msg').value.trim();var txt='Olá, RT LAB 3D!\n\nAssunto: '+s+'\nNome: '+n+'\n\n'+m;var fb=document.getElementById('cf-feedback');function done(){fb.textContent='Mensagem copiada! Cole na conversa do Instagram @rt.lab3d e envie por lá. Se não colar, copie o texto abaixo:';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fb.textContent='Copie sua mensagem: '+txt;});}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(err){fb.textContent=txt;}document.body.removeChild(ta);}});
 </script>
+  <script src="./motion.js" defer></script>
 </body>
 </html>

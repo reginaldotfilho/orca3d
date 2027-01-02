@@ -20,7 +20,7 @@
   <meta name="robots" content="index, follow">
     <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="./assets/orca3d-logo.webp">
-  <meta name="theme-color" content="#0b0b0d">
+  <meta name="theme-color" content="#f8fafc">
   <link rel="stylesheet" href="./redesign-v2.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Filapreço — Calculadora de custos de impressão 3D", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "RT LAB 3D"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Filapreço", "item": "https://reginaldotfilho.github.io/orca3d/"}, {"@type": "ListItem", "position": 2, "name": "Calculadora de custos de impressão 3D", "item": "https://reginaldotfilho.github.io/orca3d/calculadora.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa imprimir uma peça em 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do filamento utilizado, do tempo de impressão, da mão de obra, da energia, da manutenção da impressora e dos materiais de acabamento. A calculadora Filapreço soma esses itens a partir dos seus dados e estima o custo da peça e do lote."}}, {"@type": "Question", "name": "Como calcular o preço de venda de uma impressão 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Some todos os custos de produção, acrescente taxas de venda e impostos e aplique a margem de lucro desejada. A Filapreço faz essa conta automaticamente e mostra o preço sugerido por peça."}}, {"@type": "Question", "name": "O que entra no custo de uma peça impressa em 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Filamento (incluindo perdas e impressões falhas), energia elétrica, manutenção e desgaste da impressora, depreciação do equipamento, mão de obra, acabamento, embalagem e custos fixos por unidade."}}, {"@type": "Question", "name": "A calculadora é gratuita e precisa de cadastro?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A Filapreço é gratuita, sem cadastro ou login, e os cálculos acontecem no seu navegador. Os valores salvos ficam apenas no armazenamento local deste navegador."}}]}]}</script>
 <style>
@@ -245,6 +245,7 @@
       <p class="note">O faturamento é uma previsão: pressupõe que todas as unidades boas sejam vendidas pelo preço calculado. O lucro líquido exibido é uma estimativa gerencial baseada nos custos, taxas e provisões preenchidos. Como o negócio ainda não está formalizado, a provisão de tributos precisa ser definida conforme o enquadramento aplicável; deixar esse campo em zero não significa que não existam obrigações.</p>
       <div class="actions">
         <button type="button" id="printCalculatorButton" class="secondary">Salvar orçamento em PDF</button>
+        <button type="button" id="whatsappShareButton" class="secondary whatsapp-btn">Enviar orçamento pelo WhatsApp</button>
         <button type="button" id="resetDefaultsButton" class="secondary">Restaurar valores iniciais</button>
       </div>
     </section>
@@ -324,6 +325,11 @@
       <details><summary>O que entra no custo de uma peça impressa em 3D?</summary><p>Filamento (incluindo perdas e impressões falhas), energia elétrica, manutenção e desgaste da impressora, depreciação do equipamento, mão de obra, acabamento, embalagem e custos fixos por unidade.</p></details>
       <details><summary>A calculadora é gratuita e precisa de cadastro?</summary><p>Não. A Filapreço é gratuita, sem cadastro ou login, e os cálculos acontecem no seu navegador. Os valores salvos ficam apenas no armazenamento local deste navegador.</p></details>
     </div>
+    <div class="guide-cards" aria-label="Guias relacionados">
+      <a class="guide-card" href="./guia-custo-pla.html"><small>Guia</small><strong>Quanto custa imprimir com PLA?</strong><span>Filamento, perdas, energia e margem — o custo real da peça.</span></a>
+      <a class="guide-card" href="./guia-como-calcular-preco.html"><small>Guia</small><strong>Como calcular preço de impressão 3D</strong><span>Passo a passo em 5 etapas, do filamento ao lucro.</span></a>
+      <a class="guide-card" href="./guia-antes-de-vender.html"><small>Guia</small><strong>Antes de vender sua peça</strong><span>Prazo, risco de falha, embalagem e canal de venda.</span></a>
+    </div>
   </section>
 
   <footer class="app-footer">
@@ -368,6 +374,9 @@
       <li><a href="./calculadora.html"><span class="sf-ico" aria-hidden="true">▦</span> Calculadora de impressão 3D</a></li>
       <li><a href="./index.html#como-funciona"><span class="sf-ico" aria-hidden="true">≡</span> Como funciona</a></li>
       <li><a href="./index.html#faq"><span class="sf-ico" aria-hidden="true">?</span> Perguntas frequentes</a></li>
+      <li><a href="./guia-como-calcular-preco.html"><span class="sf-ico" aria-hidden="true">≡</span> Guia: como calcular preço</a></li>
+      <li><a href="./guia-custo-pla.html"><span class="sf-ico" aria-hidden="true">≡</span> Guia: custo do PLA</a></li>
+      <li><a href="./guia-antes-de-vender.html"><span class="sf-ico" aria-hidden="true">≡</span> Guia: antes de vender</a></li>
     </ul></div>
     <div><h3>Legal</h3><ul>
       <li><a href="./privacidade.html"><span class="sf-ico" aria-hidden="true">⛨</span> Privacidade</a></li>
@@ -377,6 +386,27 @@
   <div class="sf-bottom"><span>© 2027 Filapreço · RT LAB 3D. Todos os direitos reservados. · Site em desenvolvimento — novas atualizações em breve.</span><a href="./calculadora.html">Calculadora</a><a href="./contato.html">Contato</a><a href="./sobre.html">Sobre</a></div>
 </footer>
 </main>
+<script>
+(function(){
+  var btn=document.getElementById('whatsappShareButton');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    function t(id){var e=document.getElementById(id);return e?e.innerText.trim():'';}
+    var nome=t('rName'), mat=t('rMaterial'), preco=t('rSuggested'), custo=t('rUnitCost'), lucro=t('rUnitNetProfit'), margem=t('rUnitMargin'), qtd=t('rQty');
+    var linhas=['Olá! Segue o orçamento da sua peça impressa em 3D:',''];
+    if(nome && nome!=='Não informado') linhas.push('Peça: '+nome);
+    if(mat) linhas.push('Material: '+mat);
+    if(qtd) linhas.push('Quantidade: '+qtd);
+    linhas.push('Preço por peça: '+preco);
+    linhas.push('Custo de produção por peça: '+custo);
+    linhas.push('Lucro estimado por peça: '+lucro+' (margem '+margem+')');
+    linhas.push('','Valores calculados com a Filapreço — calculadora gratuita de custos de impressão 3D da RT LAB 3D.');
+    var url='https://wa.me/?text='+encodeURIComponent(linhas.join('\n'));
+    window.open(url,'_blank','noopener');
+  });
+})();
+</script>
 <script src="./app.js" defer></script>
+  <script src="./motion.js" defer></script>
 </body>
 </html>
