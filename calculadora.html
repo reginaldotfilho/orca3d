@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+  <meta name="description" content="Estime custo por peça, preço de venda e margem da sua impressão 3D com a calculadora gratuita Orça3D. Informe materiais, tempo, energia e outros custos.">
+  <link rel="canonical" href="https://reginaldotfilho.github.io/orca3d/calculadora.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Orça3D · RT LAB 3D">
+  <meta property="og:title" content="Calculadora de custos de impressão 3D — Orça3D">
+  <meta property="og:description" content="Estime custo por peça, preço de venda e margem da sua impressão 3D com a calculadora gratuita Orça3D. Informe materiais, tempo, energia e outros custos.">
+  <meta property="og:url" content="https://reginaldotfilho.github.io/orca3d/calculadora.html">
+  <meta property="og:image" content="https://reginaldotfilho.github.io/orca3d/assets/orca3d-logo.webp">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora de custos de impressão 3D — Orça3D">
+  <meta name="twitter:description" content="Estime custo por peça, preço de venda e margem da sua impressão 3D com a calculadora gratuita Orça3D. Informe materiais, tempo, energia e outros custos.">
+  <meta name="twitter:image" content="https://reginaldotfilho.github.io/orca3d/assets/orca3d-logo.webp">
+<title>Calculadora de custos de impressão 3D — Orça3D</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main>
+  <nav class="page-nav" aria-label="Navegação principal">
+    <a href="./index.html">Início</a>
+    <a class="nav-current" href="./calculadora.html" aria-current="page">Calculadora</a>
+    <a href="./sobre.html">Sobre</a>
+  </nav>
+  <div class="top">
+    <div class="brand-lockup"><img class="brand-logo" src="./assets/orca3d-logo.webp" alt="Logo RT LAB 3D"><div class="brand-copy"><div class="brand-kicker">RT LAB 3D · FERRAMENTA DE GESTÃO</div><h1>Orça<span>3D</span></h1><div class="sub">Custos, formação de preço e lucratividade</div></div></div>
+    <span class="tag">FUNCIONA OFFLINE</span>
+  </div>
+
+  <nav class="tabs stepper" aria-label="Etapas do orçamento">
+    <button class="tab active" type="button" data-tab="product"><span class="step-number">1</span><span>Produto</span></button>
+    <button class="tab" type="button" data-tab="production"><span class="step-number">2</span><span>Produção</span></button>
+    <button class="tab" type="button" data-tab="costs"><span class="step-number">3</span><span>Custos</span></button>
+    <button class="tab" type="button" data-tab="sale"><span class="step-number">4</span><span>Venda</span></button>
+    <button class="tab" type="button" data-tab="result"><span class="step-number">5</span><span>Resultado</span></button>
+    <button class="tab" type="button" data-tab="serviceOrder"><span class="step-number">6</span><span>Ordem de serviço</span></button>
+  </nav>
+  <div class="step-progress" aria-live="polite">
+    <div class="step-progress-top"><strong id="stepCounter">Etapa 1 de 6</strong><span id="stepName">Identificação do produto</span></div>
+    <div class="step-track"><span id="stepProgressBar"></span></div>
+  </div>
+
+  <div id="product" class="tabpage active">
+    <section class="panel">
+      <h2>Ficha da peça</h2>
+      <p class="intro">Registre os dados básicos da peça que você está produzindo ou pretende oferecer. Não é necessário criar um código ou cadastrar o produto em um catálogo.</p>
+
+      <div class="product-fields">
+        <h3 class="product-section-title">Identificação</h3>
+        <div class="grid">
+          <div class="product-name-field"><label for="pieceName">Nome da peça</label><input id="pieceName" type="text" maxlength="120" placeholder="Ex.: Suporte de celular"><span class="help">Dê um nome simples para reconhecer a peça no orçamento e na ordem de serviço.</span></div>
+          <div><label for="material">Material</label><select id="material"><option>PLA</option><option>PETG</option><option>TPU</option><option>Outro</option></select><span class="help">Material principal utilizado na impressão.</span></div>
+          <div><label for="color">Cor</label><input id="color" type="text" maxlength="60" placeholder="Ex.: Branco"><span class="help">Cor do filamento utilizado.</span></div>
+        </div>
+      </div>
+
+      <div class="product-fields">
+        <h3 class="product-section-title">Dimensões da peça</h3>
+        <div class="grid dimensions-grid">
+          <div><label for="height">Altura (mm)</label><input id="height" type="number" min="0" step="0.1" placeholder="Ex.: 85"></div>
+          <div><label for="width">Largura (mm)</label><input id="width" type="number" min="0" step="0.1" placeholder="Ex.: 60"></div>
+          <div><label for="length">Comprimento (mm)</label><input id="length" type="number" min="0" step="0.1" placeholder="Ex.: 120"></div>
+        </div>
+        <p class="note product-note">As dimensões são informativas e não alteram os cálculos de custo automaticamente.</p>
+      </div>
+
+      <div class="product-photo-panel">
+        <h3 class="product-section-title">Foto da peça <span>(opcional)</span></h3>
+        <p class="intro">Adicione uma foto JPEG ou PNG. Ela será reduzida e salva neste navegador, podendo aparecer no orçamento em PDF e na ordem de serviço. Limite: 8 MB e 16 megapixels.</p>
+        <input id="piecePhoto" type="file" accept="image/jpeg,image/png" aria-label="Selecionar foto da peça">
+        <div class="photo-actions"><button id="removePhoto" type="button" class="secondary">Remover foto</button><span class="help">A imagem é reduzida automaticamente para facilitar o armazenamento.</span></div>
+        <img id="photoPreview" class="photo-preview" alt="Prévia da foto selecionada">
+      </div>
+    </section>
+  </div>
+
+  <div id="production" class="tabpage">
+    <section class="panel">
+      <h2>Dados da impressão e produção</h2>
+      <p class="intro">Informe os dados do lote. Se imprimir várias unidades juntas, informe o consumo e o tempo totais da placa; os custos compartilhados serão divididos pela quantidade produzida.</p>
+      <div class="grid">
+        <div><label for="qty">Quantidade de unidades boas</label><input id="qty" type="number" min="1" step="1" value="1"><span class="help">Número de peças aproveitáveis que poderão ser vendidas.</span></div>
+        <div><label for="grams">Filamento consumido no lote (g)</label><input id="grams" type="number" min="0" step="0.1" value="50"><span class="help">Use o peso total informado pelo fatiador, incluindo suportes, brim e purgas quando aparecerem no relatório.</span></div>
+        <div><label for="failedGrams">Filamento perdido adicional (g)</label><input id="failedGrams" type="number" min="0" step="0.1" value="0"><span class="help">Material de tentativas que falharam e não está incluído no peso acima. Não conte duas vezes o mesmo desperdício.</span></div>
+        <div><label for="hours">Tempo total de impressão — horas</label><input id="hours" type="number" min="0" step="1" value="3"><span class="help">Horas completas de funcionamento da impressora para todo o lote.</span></div>
+        <div><label for="minutes">Minutos adicionais de impressão</label><input id="minutes" type="number" min="0" max="59" step="1" value="0"><span class="help">Minutos restantes para completar o tempo total do lote.</span></div>
+        <div><label for="laborMinutes">Seu tempo de trabalho no lote (minutos)</label><input id="laborMinutes" type="number" min="0" step="1" value="30"><span class="help">Tempo ativo gasto preparando, retirando, limpando e finalizando as peças. Não inclua o tempo em que a impressora trabalha sozinha.</span></div>
+      </div>
+      <p class="note">A quantidade deve representar somente as unidades aproveitáveis. O filamento e o tempo gastos em falhas devem entrar nos campos de perdas, desde que ainda não estejam contabilizados nos dados do fatiador.</p>
+    </section>
+  </div>
+
+  <div id="costs" class="tabpage">
+    <section class="panel">
+      <h2>Materiais, mão de obra e acabamento</h2>
+      <p class="intro">Preencha o que você paga pelos materiais e quanto deseja atribuir ao seu tempo de trabalho.</p>
+      <div class="grid">
+        <div><label for="spool">Preço pago pelo rolo de filamento de 1 kg (R$)</label><input id="spool" type="number" min="0" step="0.01" value="100"><span class="help">Informe o preço real de compra do rolo. A calculadora transforma esse valor em custo por grama.</span></div>
+        <div><label for="hourRate">Valor da sua hora de trabalho (R$)</label><input id="hourRate" type="number" min="0" step="0.01" value="10"><span class="help">Valor atribuído a cada hora do seu trabalho manual. Não é o tempo total de impressão.</span></div>
+        <div><label for="finish">Acabamento e insumos por unidade (R$)</label><input id="finish" type="number" min="0" step="0.01" value="0"><span class="help">Lixa, cola, tinta, primer e outros materiais usados para finalizar cada peça.</span></div>
+        <div><label for="pack">Embalagem por unidade (R$)</label><input id="pack" type="number" min="0" step="0.01" value="0"><span class="help">Caixa, saco, plástico bolha, etiqueta e proteção para entregar uma unidade.</span></div>
+        <div><label for="otherUnit">Outros custos variáveis por unidade (R$)</label><input id="otherUnit" type="number" min="0" step="0.01" value="0"><span class="help">Outros gastos diretamente ligados a cada peça e ainda não lançados em outro campo.</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Impressora, energia e desgaste</h2>
+      <p class="intro">Estes campos estimam o custo de manter a Bambu Lab A1 Mini trabalhando. Os valores podem ser ajustados conforme seus dados reais.</p>
+      <div class="grid">
+        <div><label for="watts">Consumo médio durante a impressão (W)</label><input id="watts" type="number" min="0" step="1" value="120"><span class="help">Referência inicial editável para impressão PLA. O consumo varia com temperatura, ambiente e tipo de trabalho.</span></div>
+        <div><label for="kwh">Tarifa de energia elétrica (R$/kWh)</label><input id="kwh" type="number" min="0" step="0.001" value="0.84"><span class="help">Use o valor total por kWh da sua conta, considerando os componentes cobrados.</span></div>
+        <div><label for="energyCostHour">Custo de energia por hora de impressão</label><input id="energyCostHour" type="text" value="R$ 0,07 / hora" readonly aria-live="polite"><span class="help">Calculado automaticamente: consumo médio em kW × tarifa de energia.</span></div>
+        <div><label for="wear">Reserva de manutenção por hora de impressão (R$)</label><input id="wear" type="number" min="0" step="0.01" value="1"><span class="help">Valor reservado para bicos, lubrificação, peças de reposição e manutenção periódica.</span></div>
+        <div><label for="printerPrice">Preço de compra da impressora (R$)</label><input id="printerPrice" type="number" min="0" step="0.01" value="0"><span class="help">Quanto foi pago pela impressora. Deixe zero se não quiser calcular depreciação por enquanto.</span></div>
+        <div><label for="printerLife">Vida útil estimada da impressora (horas)</label><input id="printerLife" type="number" min="0" step="100" value="5000"><span class="help">Estimativa de horas de uso para distribuir o custo de compra ao longo da vida útil. É uma hipótese ajustável, não uma garantia de duração.</span></div>
+        <div><label for="fixedPerUnit">Despesas fixas rateadas por unidade (R$)</label><input id="fixedPerUnit" type="number" min="0" step="0.01" value="0"><span class="help">Parcela de despesas do negócio atribuída a cada peça, como internet ou ferramentas. Use zero até definir um critério de rateio.</span></div>
+      </div>
+      <p class="note">A depreciação estimada por hora é calculada dividindo o preço da impressora pela vida útil informada. Ela é separada da reserva de manutenção para não misturar reposição/desgaste com recuperação do investimento.</p>
+    </section>
+  </div>
+
+  <div id="sale" class="tabpage">
+    <section class="panel">
+      <h2>Venda direta e formação do preço</h2>
+      <p class="intro">Como suas vendas serão diretas, não há comissão de marketplace nesta versão. A calculadora formará automaticamente o preço de venda com base no custo completo e na margem desejada. Informe somente os custos do meio de pagamento que você realmente utilizar.</p>
+      <div class="grid">
+        <div><label for="paymentFee">Taxa do meio de pagamento (%)</label><input id="paymentFee" type="number" min="0" max="99" step="0.01" value="0"><span class="help">PIX sem tarifa ou dinheiro: normalmente informe zero se não houver cobrança. Para cartão ou link de pagamento, use a taxa cobrada pelo seu fornecedor.</span></div>
+        <div><label for="fixedFee">Tarifa fixa por venda (R$)</label><input id="fixedFee" type="number" min="0" step="0.01" value="0"><span class="help">Tarifa cobrada por transação, se existir. É distribuída entre as unidades da venda.</span></div>
+        <div><label for="taxProvision">Provisão de tributos (%)</label><input id="taxProvision" type="number" min="0" max="99" step="0.01" value="0"><span class="help">Começa em zero porque sua situação ainda não está formalizada. Não é uma definição da sua obrigação tributária; confirme o enquadramento e os tributos aplicáveis com um responsável/contador antes de preencher.</span></div>
+        <div><label for="targetMargin">Margem líquida desejada (%)</label><input id="targetMargin" type="number" min="0" max="90" step="0.1" value="30"><span class="help">Percentual do faturamento que você deseja manter como lucro estimado, depois dos custos, taxas e provisão informados. A calculadora usa esse percentual para chegar automaticamente ao preço de venda.</span></div>
+      </div>
+      <p class="note">A provisão tributária é apenas um campo de simulação. Como o negócio ainda não está formalizado, não vamos presumir uma alíquota nem afirmar que zero representa ausência de obrigação.</p>
+    </section>
+  </div>
+
+  <div id="result" class="tabpage">
+    <section class="panel">
+      <h2>Painel financeiro do orçamento</h2>
+      <p class="intro">Resumo automático da produção: faturamento previsto, custos e lucro estimado. Os valores consideram a quantidade de unidades boas informada.</p>
+
+      <div class="finance-grid">
+        <div class="finance-card revenue">
+          <span>Faturamento previsto do lote</span>
+          <strong id="rRevenue">R$ 0,00</strong>
+          <small id="rRevenueUnit">Por unidade: R$ 0,00</small>
+        </div>
+        <div class="finance-card cost">
+          <span>Custo completo do lote</span>
+          <strong id="rBatchCost">R$ 0,00</strong>
+          <small id="rCostUnit">Por unidade: R$ 0,00</small>
+        </div>
+        <div class="finance-card profit-card">
+          <span>Lucro líquido estimado do lote</span>
+          <strong id="rNetProfit">R$ 0,00</strong>
+          <small id="rProfitUnit">Por unidade: R$ 0,00</small>
+        </div>
+      </div>
+
+      <div class="price-highlight">
+        <div>
+          <span>Preço de venda calculado por unidade</span>
+          <strong id="rSuggested">R$ 0,00</strong>
+        </div>
+        <div class="price-meta">
+          <span>Margem líquida desejada</span>
+          <b id="rSuggestedMargin">0,00%</b>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <section class="detail-card">
+          <h3>Identificação do produto</h3>
+          <div class="detail-row"><span>Produto</span><b id="rName">—</b></div>
+          <div class="detail-row"><span>Material e cor</span><b id="rMaterial">—</b></div>
+          <div class="detail-row"><span>Dimensões (A × L × C)</span><b id="rDimensions">—</b></div>
+          <div class="detail-row"><span>Quantidade produzida</span><b id="rQty">1 unidade</b></div>
+          <div id="quotePhoto" class="quote-photo"><img id="quotePhotoImg" alt="Foto da peça do orçamento"><small>Imagem ilustrativa da peça orçada</small></div>
+        </section>
+
+        <section class="detail-card">
+          <h3>Composição dos custos do lote</h3>
+          <div class="detail-row"><span>Filamento e perdas</span><b id="rFilament">R$ 0,00</b></div>
+          <div class="detail-row"><span>Energia elétrica</span><b id="rEnergy">R$ 0,00</b></div>
+          <div class="detail-row"><span>Manutenção</span><b id="rWear">R$ 0,00</b></div>
+          <div class="detail-row"><span>Depreciação da impressora</span><b id="rDepreciation">R$ 0,00</b></div>
+          <div class="detail-row"><span>Mão de obra</span><b id="rLabor">R$ 0,00</b></div>
+          <div class="detail-row"><span>Acabamento, embalagem e outros</span><b id="rVariable">R$ 0,00</b></div>
+          <div class="detail-row"><span>Despesas fixas rateadas</span><b id="rFixed">R$ 0,00</b></div>
+          <div class="detail-row"><span>Taxas de pagamento e tributos estimados</span><b id="rSaleExpenses">R$ 0,00</b></div>
+          <div class="detail-row total-row"><span>Custo total, incluindo despesas de venda</span><b id="rAllCosts">R$ 0,00</b></div>
+        </section>
+
+        <section class="detail-card">
+          <h3>Resultado por unidade</h3>
+          <div class="detail-row"><span>Custo de produção e operação</span><b id="rUnitCost">R$ 0,00</b></div>
+          <div class="detail-row"><span>Taxas e tributos estimados</span><b id="rUnitSaleExpenses">R$ 0,00</b></div>
+          <div class="detail-row"><span>Preço de venda calculado</span><b id="rUnitRevenue">R$ 0,00</b></div>
+          <div class="detail-row total-row"><span>Lucro líquido estimado por unidade</span><b class="positive" id="rUnitNetProfit">R$ 0,00</b></div>
+          <div class="detail-row"><span>Margem líquida estimada</span><b id="rUnitMargin">0,00%</b></div>
+        </section>
+
+        <section class="detail-card">
+          <h3>Resultado do lote</h3>
+          <div class="detail-row"><span>Faturamento previsto</span><b id="rRevenueDetail">R$ 0,00</b></div>
+          <div class="detail-row"><span>Custos e despesas totais</span><b id="rAllCostsDetail">R$ 0,00</b></div>
+          <div class="detail-row total-row"><span>Lucro líquido estimado</span><b class="positive" id="rNetProfitDetail">R$ 0,00</b></div>
+          <div class="detail-row"><span>Margem líquida estimada</span><b id="rMarginDetail">0,00%</b></div>
+        </section>
+      </div>
+
+      <p class="note">O faturamento é uma previsão: pressupõe que todas as unidades boas sejam vendidas pelo preço calculado. O lucro líquido exibido é uma estimativa gerencial baseada nos custos, taxas e provisões preenchidos. Como o negócio ainda não está formalizado, a provisão de tributos precisa ser definida conforme o enquadramento aplicável; deixar esse campo em zero não significa que não existam obrigações.</p>
+      <div class="actions">
+        <button type="button" id="printCalculatorButton" class="secondary">Salvar orçamento em PDF</button>
+        <button type="button" id="resetDefaultsButton" class="secondary">Restaurar valores iniciais</button>
+      </div>
+    </section>
+  </div>
+  <div id="serviceOrder" class="tabpage">
+    <section class="panel">
+      <h2>Dados para a ordem de serviço</h2>
+      <p class="intro">Preencha somente os dados que devem aparecer no documento entregue ao cliente. Os custos internos e o lucro não serão exibidos.</p>
+      <label class="privacy-optin"><input id="persistOsData" type="checkbox"><span>Salvar os dados desta ordem de serviço neste navegador. Desmarcado por padrão; os dados não são criptografados. Evite usar em aparelhos ou perfis compartilhados.</span></label>
+      <p id="legacyOSNotice" class="note privacy-note" hidden>Há dados de ordem de serviço guardados localmente por uma versão anterior. Eles não foram carregados. Marque a opção acima para reaproveitá-los ou use “Apagar dados locais” para removê-los.</p>
+      <div class="grid">
+        <div><label for="osNumber">Número da ordem de serviço</label><input id="osNumber" type="text" maxlength="40" placeholder="Ex.: OS-20261225-001"></div>
+        <div><label for="osDate">Data de emissão</label><input id="osDate" type="date"></div>
+        <div><label for="customerName">Nome do cliente</label><input id="customerName" type="text" maxlength="120" placeholder="Nome completo"></div>
+        <div><label for="customerPhone">Telefone / WhatsApp</label><input id="customerPhone" type="tel" maxlength="32" placeholder="(00) 00000-0000"></div>
+        <div><label for="deliveryDate">Previsão de entrega</label><input id="deliveryDate" type="date"></div>
+        <div><label for="osDescription">Descrição do serviço</label><input id="osDescription" type="text" maxlength="250" placeholder="Ex.: Fabricação de peça personalizada"></div>
+      </div>
+      <div class="os-notes-field"><label for="osNotes">Observações e condições combinadas</label><input id="osNotes" type="text" maxlength="500" placeholder="Ex.: Cor, ajustes ou detalhes combinados com o cliente"></div>
+      <p class="note">O produto, as dimensões, a quantidade e o valor são puxados automaticamente. Se você anexar uma foto na aba Produto, ela também aparecerá nesta ordem de serviço e no PDF. Confira os dados antes de gerar.</p>
+      <div class="actions"><button type="button" id="printServiceOrderButton">Gerar ordem de serviço em PDF</button></div>
+    </section>
+  </div>
+
+  <details id="liveSummary" class="live-summary" aria-label="Resumo do orçamento atualizado durante o preenchimento" open>
+    <summary class="live-summary-head"><span><span class="live-summary-label">Resumo estimado</span><strong id="liveTeaserPrice" class="live-summary-teaser">R$ 0,00</strong></span><span class="live-live">Ao vivo · detalhes</span></summary>
+    <div class="live-summary-body">
+      <div class="live-price"><span>Preço sugerido por peça</span><strong id="livePrice">R$ 0,00</strong></div>
+      <div class="live-metrics">
+        <div class="live-metric"><span>Total do lote</span><strong id="liveRevenue">R$ 0,00</strong></div>
+        <div class="live-metric"><span>Margem estimada</span><strong id="liveMargin">0,00%</strong></div>
+        <div class="live-metric"><span>Quantidade</span><strong id="liveQty">1 unidade</strong></div>
+      </div>
+      <p class="live-summary-note">Estimativa baseada nos dados informados. <b>Os valores são recalculados conforme você edita o orçamento.</b></p>
+    </div>
+  </details>
+
+  <section id="serviceOrderDocument" aria-label="Ordem de serviço para o cliente">
+    <div class="os-header">
+      <div><div class="os-brand">LAB <span>3D</span></div><div class="os-subtitle">Fabricação e impressão 3D</div></div>
+      <div class="os-title"><h1>ORDEM DE SERVIÇO</h1><div id="osDocNumber">OS-00000000</div></div>
+    </div>
+    <div class="os-rule"></div>
+    <div class="os-meta"><div><small>DATA DE EMISSÃO</small><strong id="osDocDate">—</strong></div><div><small>PREVISÃO DE ENTREGA</small><strong id="osDocDelivery">A combinar</strong></div></div>
+    <h2 class="os-section-title">DADOS DO CLIENTE</h2>
+    <div class="os-customer"><div><small>CLIENTE</small><strong id="osDocCustomer">Não informado</strong></div><div><small>TELEFONE / WHATSAPP</small><strong id="osDocPhone">Não informado</strong></div></div>
+    <h2 class="os-section-title">DESCRIÇÃO DO PEDIDO</h2>
+    <div class="os-product">
+      <div id="osDocPhotoWrap" class="os-photo-wrap"><img id="osDocPhoto" alt="Foto da peça"></div>
+      <div class="os-product-info"><h3 id="osDocProduct">Produto</h3><p id="osDocDescription">Fabricação de peça por impressão 3D.</p><div class="os-specs"><div><small>MATERIAL</small><strong id="osDocMaterial">PLA</strong></div><div><small>COR</small><strong id="osDocColor">Não informada</strong></div><div><small>DIMENSÕES (A × L × C)</small><strong id="osDocDimensions">Não informadas</strong></div><div><small>QUANTIDADE</small><strong id="osDocQty">1 unidade</strong></div></div></div>
+    </div>
+    <div class="os-notes-wrap" id="osDocNotesWrap" hidden><small>OBSERVAÇÕES E CONDIÇÕES</small><p id="osDocNotes">—</p></div>
+    <div class="os-total"><span>VALOR TOTAL COMBINADO</span><strong id="osDocTotal">R$ 0,00</strong></div>
+    <p class="os-acceptance">A aprovação desta ordem de serviço confirma os dados do pedido, a quantidade e o valor apresentados neste documento.</p>
+    <div class="os-signatures"><div><span></span><small>ASSINATURA DO CLIENTE</small></div><div><span></span><small>RT LAB 3D — RESPONSÁVEL</small></div></div>
+    <div class="os-footer">RT LAB 3D · Ordem de serviço gerada para conferência e aprovação do pedido.</div>
+  </section>
+
+  <footer class="app-footer">
+    <div class="footer-main">Orça3D <span>·</span> RT LAB 3D <span>·</span> A calculadora não envia automaticamente os dados do orçamento ao desenvolvedor.</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/rt.lab3d/" target="_blank" rel="noopener noreferrer" aria-label="Instagram RT Lab3D"><span class="instagram-mark">◎</span> @rt.lab3d</a>
+      <span class="footer-separator">•</span>
+      <details class="about-details">
+        <summary>Sobre o Orça3D</summary>
+        <div class="about-popover">
+          <strong>Orça3D</strong>
+          <p>Ferramenta de apoio à gestão de impressão 3D, criada para organizar custos de produção, estimar preços de venda e acompanhar resultados.</p>
+          <p><b>Desenvolvimento:</b> RT LAB 3D</p>
+          <p><b>Instagram:</b> <a href="https://www.instagram.com/rt.lab3d/" target="_blank" rel="noopener noreferrer">@rt.lab3d</a></p>
+          <small>Projeto independente. Os resultados são estimativas baseadas nos dados informados pelo usuário.</small>
+        </div>
+      </details>
+      <span class="footer-separator">•</span>
+      <span>Desenvolvido por <b>RT LAB 3D</b></span>
+    </div>
+    <button type="button" id="clearLocalDataButton" class="secondary privacy-clear">Apagar dados locais deste navegador</button>
+  </footer>
+</main>
+<script src="./app.js" defer></script>
+</body>
+</html>

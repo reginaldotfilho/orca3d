@@ -263,3 +263,67 @@ footer{color:#737d89;letter-spacing:.025em}
 .privacy-optin span{display:block}
 .privacy-note{margin:0 0 17px}
 .privacy-clear{font-size:11px;padding:9px 12px}
+.site-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;color:#5d6a79;text-decoration:none;font-size:12px;font-weight:750}.site-back:hover{color:#c96516}.site-back:focus-visible{outline:3px solid #f28a2e66;outline-offset:3px;border-radius:4px}
+.site-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;color:#5d6a79;text-decoration:none;font-size:12px;font-weight:750}.site-back:hover{color:#c96516}.site-back:focus-visible{outline:3px solid #f28a2e66;outline-offset:3px;border-radius:4px}
+
+/* Navegação comum e tema claro da apresentação */
+:root{background:#f4f6f8}
+body{background:radial-gradient(ellipse at 80% 7%,#fff1e4 0,transparent 28%),#f4f6f8}
+.page-nav{display:flex;justify-content:flex-end;align-items:center;gap:30px;margin:0 0 18px;padding:4px 3px}
+.page-nav a{position:relative;padding:9px 0;color:#596675;text-decoration:none;font-size:12px;font-weight:750}
+.page-nav a:hover,.page-nav a.nav-current{color:#17212c}
+.page-nav a.nav-current:after{position:absolute;content:"";left:0;right:0;bottom:1px;height:3px;border-radius:9px;background:#f28a2e}
+.page-nav a:focus-visible{outline:3px solid #d76d1780;outline-offset:4px;border-radius:4px}
+@media(max-width:560px){.page-nav{justify-content:center;gap:24px;margin-bottom:13px}.page-nav a{font-size:11px}}
+
+/* Tema claro com acentos derivados do logotipo RT LAB 3D */
+@media screen{
+ :root{color-scheme:light;--ink:#18212b;--muted:#667384;--soft:#f3f5f7;--line:#e1e6eb;--paper:#fff;--accent:#d54b11;--accent-dark:#8a3413;--accent-soft:#fff2e9;--green:#198456;--green-soft:#eaf7ef;--red:#bd4545;--shadow:0 12px 36px rgba(25,38,53,.07);--brand-copper:#d54b11;--brand-orange:#dd642a;--brand-gold:#c89b52;color:var(--ink);background:#f4f6f8}
+ body{background:radial-gradient(ellipse at 82% 5%,#fff2e7 0,transparent 30%),#f4f6f8;color:var(--ink)}
+ main{max-width:1260px}
+ .top{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+ .top:after{border-color:#d54b111c;box-shadow:0 0 0 22px #dd642a08,0 0 0 48px #c89b5209}
+ h1{color:var(--ink)}.brand-logo{border-color:#ead8c9;box-shadow:0 5px 16px #8a341314}
+ .brand-kicker{color:#778390}.sub{color:var(--muted)}
+ .tag{background:var(--green-soft);color:#16724b;border:1px solid #d5eadc}
+ .stepper .tab{background:#fff;color:#566171;border-color:var(--line);box-shadow:0 2px 5px #1c293508}
+ .stepper .tab.active{background:linear-gradient(115deg,#fff4e9,#fffaf1);color:#71320f;border-color:#e8c4a5;box-shadow:0 5px 16px #8a341313}
+ .step-number{background:#e9edf1;color:#5f6a78}
+ .stepper .tab.active .step-number{background:linear-gradient(145deg,#dd642a,#8a3413);color:#fff}
+ .stepper .tab.completed .step-number{background:var(--green-soft);color:var(--green)}.stepper .tab.completed{border-color:#d7e9dd}
+ .step-progress-top{color:var(--muted)}.step-progress-top strong{color:var(--ink)}
+ .step-track{background:#e4e8ec}.step-track span{background:linear-gradient(90deg,#c89b52,#dd642a,#8a3413)}
+ .panel,.finance-card,.detail-card{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}.panel{padding:26px}
+ h2{color:var(--ink)}h3{color:#303b48}.intro{color:var(--muted)}label{color:#3c4856}
+ input,select{background:#fff;color:var(--ink);border-color:#d5dce4}input::placeholder{color:#a2abb6}
+ input:focus,select:focus{border-color:#d57945;box-shadow:0 0 0 4px #dd642a20}
+ input[readonly]{background:#f7f8fa;color:#3e4a57}.help{color:#7b8795}
+ .note{background:#f7f8fa;color:#778392;border-left-color:#d7dee6}
+ .product-fields{border-top-color:#edf0f3}.product-section-title{color:#384453}.product-section-title span{color:#85909d}
+ .product-photo-panel{background:linear-gradient(135deg,#fffaf4,#fff8f2);border-color:#ead2c0}
+ .product-photo-panel input[type=file],.product-photo-panel .photo-preview,.photo-preview{background:#fff;border-color:#e1e6eb;color:var(--ink)}
+ button{background:linear-gradient(110deg,#f1cf91,#dd642a);color:#321b10}
+ button:focus-visible{outline-color:#d54b1180}
+ .secondary,.flow-controls .flow-back{background:#f0f2f5;color:#34404c;border-color:#e2e6eb}
+ .flow-controls .flow-next{background:linear-gradient(110deg,#f1cf91,#dd642a);color:#321b10}
+ .results,.price-highlight{background:linear-gradient(115deg,#fff4e4,#fff9f3);color:#26313d;border:1px solid #eed8c6}
+ .line{color:#526071;border-bottom-color:#eddfd3}.line strong{color:#26313d}.result-section{color:#8a4b27}.price{color:#9b421d}
+ .kpi{background:#f5f7f9;border-color:var(--line)}.kpi span{color:var(--muted)}.kpi strong{color:var(--ink)}
+ .finance-card{background:#fff}.finance-card span,.finance-card small{color:var(--muted)}.finance-card strong{color:var(--ink)}
+ .finance-card.profit-card{background:#fbfefc}.finance-card.profit-card strong,.positive,.profit{color:var(--green)!important}
+ .price-highlight{background:linear-gradient(115deg,#fff0d4,#fff7ee 62%,#fffaf4);border-color:#ecd0ae;box-shadow:0 9px 22px #8a341312}
+ .price-highlight span{color:#586372}.price-highlight strong{color:#8a3413}.price-meta b{color:#8a3413}
+ .detail-card h3{color:#273142}.detail-row{border-bottom-color:#edf0f3}.detail-row span{color:var(--muted)}.detail-row.total-row{border-top-color:#cbd2dc}
+ .live-summary{background:linear-gradient(145deg,#fff 0%,#fff9f3 62%,#fff4e9 100%);border:1px solid #ead9ca;box-shadow:0 12px 30px #8a341310;color:var(--ink)}
+ .live-summary::before{border-color:#d54b1118;box-shadow:0 0 0 18px #dd642a08,0 0 0 38px #c89b5208}
+ .live-summary-label{color:#8a4b27}.live-live{color:#16724b;background:#eaf7ef;border-color:#cfe8d7}
+ .live-live::before{background:#36a875;box-shadow:0 0 0 3px #36a87520}
+ .live-price{border-bottom-color:#eddfd3}.live-price span,.live-metric span{color:#667384}
+ .live-price strong{color:#8a3413}.live-metric{border-bottom-color:#eddfd3}.live-metric strong{color:#26313d}
+ .live-summary-teaser{color:#8a3413}.live-summary-note{color:#667384}.live-summary-note b{color:#26313d}
+ footer{color:#8993a0}.footer-main span{color:#d54b11}.footer-links{color:#667384}
+ .footer-links a,.about-popover a{color:#9b421d}.footer-separator{color:#aeb6c0}
+ .about-details summary{color:#526071}.about-details summary::after{color:#d54b11}
+ .about-popover{background:#fff;border-color:var(--line);box-shadow:0 16px 40px #2634421c;color:#34404c}
+ .about-popover strong{color:var(--ink)}.about-popover p{color:#596675}.about-popover small{border-top-color:var(--line);color:#778392}
+}

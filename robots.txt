@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reginaldotfilho.github.io/orca3d/sitemap.xml
