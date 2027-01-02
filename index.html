@@ -5,34 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Calcule custos de filamento, energia, mão de obra e operação para estimar o preço da sua impressão 3D com a calculadora gratuita Orça3D.">
+  <meta name="description" content="Calcule custos de filamento, energia, mão de obra e operação para estimar o preço da sua impressão 3D com a calculadora gratuita Filapreço.">
   <link rel="canonical" href="https://reginaldotfilho.github.io/orca3d/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Orça3D · RT LAB 3D">
-  <meta property="og:title" content="Orça3D — calculadora de custos para impressão 3D | RT LAB 3D">
-  <meta property="og:description" content="Calcule custos de filamento, energia, mão de obra e operação para estimar o preço da sua impressão 3D com a calculadora gratuita Orça3D.">
+  <meta property="og:site_name" content="Filapreço · RT LAB 3D">
+  <meta property="og:title" content="Filapreço — calculadora de custos para impressão 3D | RT LAB 3D">
+  <meta property="og:description" content="Calcule custos de filamento, energia, mão de obra e operação para estimar o preço da sua impressão 3D com a calculadora gratuita Filapreço.">
   <meta property="og:url" content="https://reginaldotfilho.github.io/orca3d/">
   <meta property="og:image" content="https://reginaldotfilho.github.io/orca3d/assets/orca3d-logo.webp">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Orça3D — calculadora de custos para impressão 3D | RT LAB 3D">
-  <meta name="twitter:description" content="Calcule custos de filamento, energia, mão de obra e operação para estimar o preço da sua impressão 3D com a calculadora gratuita Orça3D.">
+  <meta name="twitter:title" content="Filapreço — calculadora de custos para impressão 3D | RT LAB 3D">
+  <meta name="twitter:description" content="Calcule custos de filamento, energia, mão de obra e operação para estimar o preço da sua impressão 3D com a calculadora gratuita Filapreço.">
   <meta name="twitter:image" content="https://reginaldotfilho.github.io/orca3d/assets/orca3d-logo.webp">
-  <meta name="theme-color" content="#17212c">
-  <title>Orça3D — calculadora de custos para impressão 3D | RT LAB 3D</title>
-  <link rel="stylesheet" href="./landing.css">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Filapreço — calculadora de custos para impressão 3D | RT LAB 3D</title>
+  <meta name="robots" content="index, follow">
+    <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" href="./assets/orca3d-logo.webp">
+  <link rel="stylesheet" href="./site-v2.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","name":"Filapreço","url":"https://reginaldotfilho.github.io/orca3d/","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"RT LAB 3D","url":"https://www.instagram.com/rt.lab3d/"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Como calcular o custo de uma peça impressa em 3D?","acceptedAnswer":{"@type":"Answer","text":"Considere o filamento utilizado, o tempo de impressão, a mão de obra, a energia, a manutenção e os materiais de acabamento. A Filapreço organiza esses valores para estimar o custo e apoiar a formação do preço."}},
+      {"@type":"Question","name":"A calculadora envia os valores do meu orçamento?","acceptedAnswer":{"@type":"Answer","text":"Não. Os cálculos são feitos no navegador. Os valores salvos ficam no armazenamento local deste navegador e não são enviados automaticamente à RT LAB 3D."}},
+      {"@type":"Question","name":"Preciso criar uma conta para usar?","acceptedAnswer":{"@type":"Answer","text":"Não. A calculadora é uma página estática, sem cadastro ou login. Abra a ferramenta e informe seus próprios custos de produção."}}
+    ]}
+  ]}
+  </script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Orça3D — página inicial">
+    <a class="brand" href="./" aria-label="Filapreço — página inicial">
       <img src="./assets/orca3d-logo.webp" alt="Logo RT LAB 3D" width="52" height="52">
-      <span><strong>Orça<span>3D</span></strong><small>RT LAB 3D</small></span>
+      <span><strong>Fila<span>preço</span></strong><small>RT LAB 3D</small></span>
     </a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <a class="nav-current" href="./#inicio" aria-current="page">Início</a>
-      <a href="./calculadora.html">Calculadora</a>
-      <a href="./sobre.html">Sobre</a>
-    </nav>
+    <nav class="site-nav" aria-label="Navegação principal"><a class="nav-current" href="./#inicio" aria-current="page">Início</a><a href="./calculadora.html">Calculadora</a><a href="./contato.html">Contato</a><a href="./sobre.html">Sobre</a></nav>
   </header>
 
   <main>
@@ -42,7 +50,7 @@
         <h1 id="hero-title">Seu trabalho em 3D merece um preço bem calculado.</h1>
         <p class="hero-lead">Descubra quanto custa produzir cada peça e tenha mais clareza para formar seu preço de venda — do filamento ao acabamento.</p>
         <div class="hero-actions">
-          <a class="button-primary" href="./calculadora.html">Abrir calculadora <span aria-hidden="true">→</span></a>
+          <a class="button-primary" href="./calculadora.html">Calculadora de custos de impressão 3D <span aria-hidden="true">→</span></a>
           <span class="action-note">Sem cadastro. Comece quando quiser.</span>
         </div>
         <div class="trust-row"><span class="check-mark" aria-hidden="true">✓</span> Seus cálculos acontecem neste navegador</div>
@@ -54,18 +62,18 @@
           <div class="preview-top"><span class="preview-label"><i></i> EXEMPLO DE ORÇAMENTO</span><span class="preview-menu" aria-hidden="true">···</span></div>
           <div class="preview-product"><span class="cube-icon" aria-hidden="true"><i></i><b></b></span><span><strong>Peça impressa em 3D</strong><small>Resumo estimado</small></span></div>
           <div class="preview-price-label">PREÇO SUGERIDO POR PEÇA</div>
-          <div class="preview-price">R$ <strong>—</strong></div>
+          <div class="preview-price">R$ <strong>19,00</strong></div>
           <div class="preview-divider"></div>
-          <div class="preview-stats"><div><small>CUSTO TOTAL</small><b>Filamento + operação</b></div><div><small>MARGEM ESTIMADA</small><b>Definida por você</b></div></div>
+          <div class="preview-stats"><div><small>FILAMENTO + OPERAÇÃO</small><b>R$ 13,30 de custo</b></div><div><small>MARGEM DE 30%</small><b>R$ 5,70 de lucro</b></div></div>
           <div class="preview-progress"><span></span><i></i><i></i><i></i></div>
-          <p class="preview-caption">Uma estimativa clara, construída com os dados da sua produção.</p>
+          <p class="preview-caption">Exemplo com valores padrão: 50 g de filamento, 3 h de impressão e 30 min de mão de obra. Na calculadora, você ajusta tudo à sua produção.</p>
         </div>
         <div class="floating-note"><span class="floating-icon" aria-hidden="true">↗</span><span><strong>Mais clareza</strong><small>em cada orçamento</small></span></div>
       </div>
     </section>
 
     <section class="how-section" id="como-funciona" aria-labelledby="how-title">
-      <div class="section-heading"><p class="eyebrow">SIMPLES E DIRETO</p><h2 id="how-title">Do custo ao preço, passo a passo.</h2><p>Você informa os detalhes do lote. A Orça3D organiza as estimativas para ajudar na sua decisão.</p></div>
+      <div class="section-heading"><p class="eyebrow">SIMPLES E DIRETO</p><h2 id="how-title">Do custo ao preço, passo a passo.</h2><p>Você informa os detalhes do lote. A Filapreço organiza as estimativas para ajudar na sua decisão.</p></div>
       <div class="steps-grid">
         <article class="step-card"><span class="step-index">01</span><div class="step-icon filament-icon" aria-hidden="true">◉</div><h3>Informe a produção</h3><p>Quantidade, consumo de filamento, tempo de impressão e seu trabalho manual.</p></article>
         <article class="step-card"><span class="step-index">02</span><div class="step-icon cost-icon" aria-hidden="true">＋</div><h3>Complete os custos</h3><p>Materiais, energia, manutenção, embalagem e outros gastos do seu processo.</p></article>
@@ -73,25 +81,12 @@
       </div>
     </section>
 
-    <section class="faq-section" aria-labelledby="faq-title">
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
       <div class="section-heading"><p class="eyebrow">DÚVIDAS FREQUENTES</p><h2 id="faq-title">Sobre custos e orçamento de impressão 3D.</h2><p>Algumas respostas para começar a calcular sua próxima peça.</p></div>
       <div class="faq-grid">
-        <article><h3>Como calcular o custo de uma peça impressa em 3D?</h3><p>Considere o filamento utilizado, o tempo de impressão, a mão de obra, a energia, a manutenção e os materiais de acabamento. A Orça3D organiza esses valores para estimar o custo e apoiar a formação do preço.</p></article>
+        <article><h3>Como calcular o custo de uma peça impressa em 3D?</h3><p>Considere o filamento utilizado, o tempo de impressão, a mão de obra, a energia, a manutenção e os materiais de acabamento. A Filapreço organiza esses valores para estimar o custo e apoiar a formação do preço.</p></article>
         <article><h3>A calculadora envia os valores do meu orçamento?</h3><p>Não. Os cálculos são feitos no navegador. Os valores salvos ficam no armazenamento local deste navegador e não são enviados automaticamente à RT LAB 3D.</p></article>
         <article><h3>Preciso criar uma conta para usar?</h3><p>Não. A calculadora é uma página estática, sem cadastro ou login. Abra a ferramenta e informe seus próprios custos de produção.</p></article>
-      </div>
-    </section>
-
-    <section class="about-section" id="sobre" aria-labelledby="about-title">
-      <div class="about-copy">
-        <p class="eyebrow">SOBRE A ORÇA3D</p>
-        <h2 id="about-title">Mais clareza para valorizar cada peça.</h2>
-        <p>A Orça3D é uma ferramenta da RT LAB 3D criada para ajudar quem trabalha com impressão 3D a organizar custos, estimar preços e entender melhor o resultado de cada produção.</p>
-      </div>
-      <div class="about-points" aria-label="Características da ferramenta">
-        <div><span class="about-check" aria-hidden="true">✓</span><span><strong>Sem cadastro</strong><small>Abra e comece a simular.</small></span></div>
-        <div><span class="about-check" aria-hidden="true">✓</span><span><strong>Feita para impressão 3D</strong><small>Custos de material, tempo e operação.</small></span></div>
-        <div><span class="about-check" aria-hidden="true">✓</span><span><strong>Seus dados ficam no navegador</strong><small>Os cálculos não são enviados ao desenvolvedor.</small></span></div>
       </div>
     </section>
 
@@ -101,6 +96,33 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>Orça3D · uma ferramenta da RT LAB 3D</span><a href="https://www.instagram.com/rt.lab3d/" target="_blank" rel="noopener noreferrer">Instagram RT LAB 3D <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer-pro">
+  <div class="sf-top">
+    <div class="sf-brand"><img src="./assets/orca3d-logo.webp" alt="Logo RT LAB 3D" width="44" height="44"><span>Filapreço</span></div>
+    <p class="sf-tag">Filapreço — da primeira camada ao lucro. Ferramenta gratuita da RT LAB 3D para calcular custos, estimar preços e precificar suas impressões 3D com clareza.</p>
+    <a class="sf-mail" href="https://www.instagram.com/rt.lab3d/" target="_blank" rel="noopener noreferrer"><span class="sf-ico" aria-hidden="true">◎</span> @rt.lab3d no Instagram</a>
+    <div class="sf-social">
+      <a href="https://www.instagram.com/rt.lab3d/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da RT LAB 3D">◎</a>
+      <a href="./contato.html" aria-label="Ir para a página de contato">✉</a>
+    </div>
+  </div>
+  <nav class="sf-grid" aria-label="Links do rodapé">
+    <div><h3>Filapreço</h3><ul>
+      <li><a href="./sobre.html"><span class="sf-ico" aria-hidden="true">ⓘ</span> Sobre</a></li>
+      <li><a href="./contato.html"><span class="sf-ico" aria-hidden="true">✉</span> Contato</a></li>
+      <li><a href="./index.html#inicio"><span class="sf-ico" aria-hidden="true">⌂</span> Início</a></li>
+    </ul></div>
+    <div><h3>Ferramentas</h3><ul>
+      <li><a href="./calculadora.html"><span class="sf-ico" aria-hidden="true">▦</span> Calculadora de impressão 3D</a></li>
+      <li><a href="./index.html#como-funciona"><span class="sf-ico" aria-hidden="true">≡</span> Como funciona</a></li>
+      <li><a href="./index.html#faq"><span class="sf-ico" aria-hidden="true">?</span> Perguntas frequentes</a></li>
+    </ul></div>
+    <div><h3>Legal</h3><ul>
+      <li><a href="./privacidade.html"><span class="sf-ico" aria-hidden="true">⛨</span> Privacidade</a></li>
+      <li><a href="./contato.html"><span class="sf-ico" aria-hidden="true">✉</span> Fale conosco</a></li>
+    </ul></div>
+  </nav>
+  <div class="sf-bottom"><span>© 2027 Filapreço · RT LAB 3D. Todos os direitos reservados. · Site em desenvolvimento — novas atualizações em breve.</span><a href="./calculadora.html">Calculadora</a><a href="./contato.html">Contato</a><a href="./sobre.html">Sobre</a></div>
+</footer>
 </body>
 </html>
